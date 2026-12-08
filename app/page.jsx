@@ -1,15 +1,13 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  ArrowRight01Icon,
-  Cancel01Icon,
   BookOpen01Icon,
   Building03Icon,
+  Chatting01Icon,
   CodeIcon,
   ComputerTerminal01Icon,
   CpuIcon,
   Exchange01Icon,
   FileKeyIcon,
-  FileLockedIcon,
   FileZipIcon,
   FingerPrintIcon,
   Key01Icon,
@@ -17,12 +15,11 @@ import {
   LockKeyIcon,
   PasswordValidationIcon,
   SecurityCheckIcon,
-  SourceCodeIcon,
+  ServerStack01Icon,
   Settings01Icon,
   Shield01Icon,
   ShieldKeyIcon,
   SquareUnlock01Icon,
-  Tick02Icon,
   UserGroupIcon,
   UserShield01Icon,
   WifiOff01Icon,
@@ -34,16 +31,6 @@ import { toolUrl } from './site'
 
 /* ---------- content ---------- */
 
-// Colour sets used to give each card its own accent. Full class names so Tailwind keeps them.
-const TONES = {
-  violet: { badge: 'text-violet-600 dark:text-violet-400 bg-violet-500/10', wash: 'from-violet-500/[0.07]', bar: 'bg-violet-500' },
-  sky: { badge: 'text-sky-600 dark:text-sky-400 bg-sky-500/10', wash: 'from-sky-500/[0.07]', bar: 'bg-sky-500' },
-  emerald: { badge: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10', wash: 'from-emerald-500/[0.07]', bar: 'bg-emerald-500' },
-  amber: { badge: 'text-amber-600 dark:text-amber-400 bg-amber-500/10', wash: 'from-amber-500/[0.07]', bar: 'bg-amber-500' },
-  rose: { badge: 'text-rose-600 dark:text-rose-400 bg-rose-500/10', wash: 'from-rose-500/[0.07]', bar: 'bg-rose-500' },
-  teal: { badge: 'text-teal-600 dark:text-teal-400 bg-teal-500/10', wash: 'from-teal-500/[0.07]', bar: 'bg-teal-500' },
-}
-
 const NAV = [
   { href: '#overview', label: 'Overview' },
   { href: '#how', label: 'Workflow' },
@@ -52,11 +39,22 @@ const NAV = [
   { href: '#audience', label: 'Use cases' },
 ]
 
-// Before and after, for the overview comparison.
-const COMPARE = [
-  ['Secrets get pasted into chat and email, and stay there in plain text.', 'Only a sealed file is sent. Only the intended key can open it.'],
-  ['“Secure share” services route your data through their servers.', 'Everything runs in the browser. Nothing is uploaded.'],
-  ['Another account, another tool, another vendor to review.', 'Uses the ssh-rsa keys your team already has. No accounts.'],
+const PROBLEMS = [
+  {
+    icon: Chatting01Icon,
+    title: 'Secrets leak into chat',
+    body: 'API keys and .env files get pasted into Slack and email, and stay there in plain text.',
+  },
+  {
+    icon: ServerStack01Icon,
+    title: 'Share tools need a server',
+    body: 'Most “secure share” services route your data through their servers. Krypt sends nothing anywhere.',
+  },
+  {
+    icon: Key01Icon,
+    title: 'Your team already has keys',
+    body: 'Use the ssh-rsa keys engineers already have, or create a new pair in the browser in seconds.',
+  },
 ]
 
 // Icons and colours match the tabs in the Krypt app itself.
@@ -97,46 +95,46 @@ const STEPS = [
 
 // Other features of the Krypt app, taken from its Configs and Team Keys tabs.
 const EXTRAS = [
-  [FileZipIcon, 'Backup and restore', 'ZIP backup after passkey approval. Restore it on another browser.', 'sky'],
-  [Exchange01Icon, 'Import and export', 'Move saved team keys between browsers as a JSON file.', 'violet'],
-  [BookOpen01Icon, 'Existing SSH keys', 'Built-in guide for macOS, Linux and Windows.', 'teal'],
-  [LockedIcon, 'Lock and delete', 'Clear the key from memory, or remove it from this browser.', 'rose'],
+  [FileZipIcon, 'Backup and restore', 'ZIP backup after passkey approval. Restore it on another browser.'],
+  [Exchange01Icon, 'Import and export', 'Move saved team keys between browsers as a JSON file.'],
+  [BookOpen01Icon, 'Existing SSH keys', 'Built-in guide for macOS, Linux and Windows.'],
+  [LockedIcon, 'Lock and delete', 'Clear the key from memory, or remove it from this browser.'],
 ]
 
 const FLOW = [
-  ['Plain text', 'Text or file, held only in the tab’s memory.', 'amber'],
-  ['AES-256-GCM', 'A one-time key encrypts the content and binds the sender details.', 'violet'],
-  ['RSA-OAEP', 'The one-time key is encrypted with the receiver’s public key.', 'sky'],
-  ['.encrypted.txt', 'One file, safe to send over any channel.', 'emerald'],
+  ['Plain text', 'Text or file, held only in the tab’s memory.'],
+  ['AES-256-GCM', 'A one-time key encrypts the content and binds the sender details.'],
+  ['RSA-OAEP', 'The one-time key is encrypted with the receiver’s public key.'],
+  ['.encrypted.txt', 'One file, safe to send over any channel.'],
 ]
 
 const GUARANTEES = [
-  [WifiOff01Icon, 'No backend', 'Runs in the browser with the Web Crypto API. Nothing is uploaded, logged or proxied.', 'emerald'],
-  [ShieldKeyIcon, 'Hybrid encryption', 'A one-time AES-256-GCM key, wrapped with the receiver’s RSA-OAEP (SHA-256) public key.', 'violet'],
-  [SecurityCheckIcon, 'Tamper detection', 'Sender details are bound as AES-GCM additional data. Any change makes decryption fail.', 'rose'],
-  [FingerPrintIcon, 'Fingerprint check', 'The receiver’s key fingerprint is checked against the private key before decrypting.', 'sky'],
-  [PasswordValidationIcon, 'Password-protected vault', 'Private key stored with AES-256-GCM, using PBKDF2-SHA-256 at 600,000 iterations.', 'amber'],
-  [CpuIcon, 'Keys stay in memory', 'Cleared on Lock or refresh, never displayed. Copying needs a passkey; the clipboard clears after 60s.', 'teal'],
+  [WifiOff01Icon, 'No backend', 'Runs in the browser with the Web Crypto API. Nothing is uploaded, logged or proxied.'],
+  [ShieldKeyIcon, 'Hybrid encryption', 'A one-time AES-256-GCM key, wrapped with the receiver’s RSA-OAEP (SHA-256) public key.'],
+  [SecurityCheckIcon, 'Tamper detection', 'Sender details are bound as AES-GCM additional data. Any change makes decryption fail.'],
+  [FingerPrintIcon, 'Fingerprint check', 'The receiver’s key fingerprint is checked against the private key before decrypting.'],
+  [PasswordValidationIcon, 'Password-protected vault', 'Private key stored with AES-256-GCM, using PBKDF2-SHA-256 at 600,000 iterations.'],
+  [CpuIcon, 'Keys stay in memory', 'Cleared on Lock or refresh, never displayed. Copying needs a passkey; the clipboard clears after 60s.'],
 ]
 
 const SPECS = [
-  ['Content encryption', 'AES-256-GCM', 'New random key per file'],
-  ['Key wrapping', 'RSA-OAEP', 'With SHA-256'],
-  ['Vault key pair', 'RSA 2048-bit', 'Generated in the browser'],
-  ['Key derivation', 'PBKDF2-SHA-256', '600,000 iterations'],
-  ['Vault password', '10+ characters', 'Encrypts the private key'],
-  ['Public key format', 'OpenSSH ssh-rsa', 'Saved with SHA-256 fingerprint'],
-  ['Private key formats', 'OpenSSH / PKCS#8', 'Unencrypted, or the local vault'],
-  ['Approval', 'WebAuthn passkey', 'Local; password-only fallback'],
-  ['Authenticated data', 'Sender metadata', 'Time, OS, browser, timezone, screen, language'],
-  ['Network calls', 'None', 'Nothing leaves the browser'],
+  ['Content encryption', 'AES-256-GCM, new random key per file'],
+  ['Key wrapping', 'RSA-OAEP with SHA-256'],
+  ['Vault key pair', 'RSA 2048-bit, generated in the browser'],
+  ['Vault key derivation', 'PBKDF2-SHA-256, 600,000 iterations'],
+  ['Authenticated data', 'Sender time, OS, browser, timezone, screen, language'],
+  ['Public key format', 'OpenSSH ssh-rsa'],
+  ['Private key formats', 'Unencrypted OpenSSH or PKCS#8, or the local vault'],
+  ['Vault password', 'At least 10 characters'],
+  ['Approval', 'WebAuthn platform passkey (local); password-only fallback'],
+  ['Network calls', 'None'],
 ]
 
 const AUDIENCE = [
-  [CodeIcon, 'Engineering teams', 'Hand over .env files, API tokens and signing keystores without leaving plain text behind.', 'violet'],
-  [ComputerTerminal01Icon, 'DevOps and SRE', 'Distribute infrastructure credentials during on-call and incidents.', 'sky'],
-  [UserShield01Icon, 'Security and compliance', 'A documented model with no third-party processor to review.', 'emerald'],
-  [Building03Icon, 'Agencies and enterprises', 'Deliver credentials to clients over any channel. Only the intended key opens them.', 'amber'],
+  [CodeIcon, 'Engineering teams', 'Hand over .env files, API tokens and signing keystores without leaving plain text behind.'],
+  [ComputerTerminal01Icon, 'DevOps and SRE', 'Distribute infrastructure credentials during on-call and incidents.'],
+  [UserShield01Icon, 'Security and compliance', 'A documented model with no third-party processor to review.'],
+  [Building03Icon, 'Agencies and enterprises', 'Deliver credentials to clients over any channel. Only the intended key opens them.'],
 ]
 
 const NEEDS = ['Browser with Web Crypto', 'OpenSSH ssh-rsa public keys', 'HTTPS or localhost for passkeys', 'Windows Hello / Touch ID (optional)']
@@ -166,11 +164,21 @@ function Logo({ size }) {
   )
 }
 
-function IconBadge({ icon, tone = TONES.violet.badge }) {
+function IconBadge({ icon, tone = 'text-brand bg-brand/10' }) {
   return (
     <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg ${tone}`}>
       <HugeiconsIcon icon={icon} size={20} />
     </span>
+  )
+}
+
+function Card({ icon, title, body, tone }) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-foreground/20">
+      <IconBadge icon={icon} tone={tone} />
+      <h3 className="mt-4 text-base font-semibold">{title}</h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
+    </div>
   )
 }
 
@@ -322,70 +330,27 @@ export default function Home() {
           title="Credentials deserve better than a chat thread."
           body="A secret sharing tool for teams that runs entirely in the browser, using the public keys your engineers already have."
         />
-
-        {/* Before and after */}
-        <div className="mt-12 grid md:grid-cols-2">
-          <div className="md:pr-10">
-            <div className="text-xs font-semibold tracking-[0.14em] text-rose-500 uppercase">The usual way</div>
-            <ul className="mt-5 space-y-5">
-              {COMPARE.map(([bad]) => (
-                <li key={bad} className="flex gap-3 text-[15px] leading-relaxed text-muted-foreground">
-                  <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-rose-500/10 text-rose-500">
-                    <HugeiconsIcon icon={Cancel01Icon} size={14} />
-                  </span>
-                  {bad}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-10 border-t border-border pt-10 md:mt-0 md:border-t-0 md:border-l md:pt-0 md:pl-10">
-            <div className="text-xs font-semibold tracking-[0.14em] text-emerald-500 uppercase">With Krypt</div>
-            <ul className="mt-5 space-y-5">
-              {COMPARE.map(([, good]) => (
-                <li key={good} className="flex gap-3 text-[15px] leading-relaxed">
-                  <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
-                    <HugeiconsIcon icon={Tick02Icon} size={14} />
-                  </span>
-                  {good}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {PROBLEMS.map((p) => (
+            <Card key={p.title} {...p} />
+          ))}
         </div>
 
-        {/* Keys explained as a small diagram */}
-        <div className="mt-16 rounded-2xl bg-gradient-to-r from-emerald-500/[0.07] via-transparent to-violet-500/[0.07] px-6 py-8 sm:px-10">
-          <div className="text-sm font-semibold">How keys work</div>
-          <div className="mt-6 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-4">
-            <div className="flex items-center gap-3 md:flex-1">
-              <IconBadge icon={SquareUnlock01Icon} tone={TONES.emerald.badge} />
-              <div>
-                <div className="text-sm font-semibold">Public key</div>
-                <div className="text-sm text-muted-foreground">An open padlock. Share it freely.</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground md:flex-col md:gap-1">
-              <span>locks</span>
-              <HugeiconsIcon icon={ArrowRight01Icon} size={16} className="rotate-90 md:rotate-0" />
-            </div>
-            <div className="flex items-center gap-3 md:flex-1 md:justify-center">
-              <IconBadge icon={FileLockedIcon} tone={TONES.sky.badge} />
-              <div>
-                <div className="font-mono text-sm font-semibold">secret.encrypted.txt</div>
-                <div className="text-sm text-muted-foreground">Safe to send anywhere.</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground md:flex-col md:gap-1">
-              <span>opens with</span>
-              <HugeiconsIcon icon={ArrowRight01Icon} size={16} className="rotate-90 md:rotate-0" />
-            </div>
-            <div className="flex items-center gap-3 md:flex-1 md:justify-end">
-              <IconBadge icon={Key01Icon} tone={TONES.violet.badge} />
-              <div>
-                <div className="text-sm font-semibold">Private key</div>
-                <div className="text-sm text-muted-foreground">Only you have it. Keep it to yourself.</div>
-              </div>
-            </div>
+        {/* Keys explained */}
+        <div className="mt-4 grid gap-4 rounded-xl border border-border bg-muted/40 p-4 sm:grid-cols-[auto_1fr_1fr] sm:items-center sm:p-5">
+          <div className="text-sm font-semibold sm:pr-4">How keys work</div>
+          <div className="flex items-start gap-3 rounded-lg bg-card p-4">
+            <IconBadge icon={SquareUnlock01Icon} tone="text-emerald-500 bg-emerald-500/10" />
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <span className="font-medium text-foreground">Public key</span> is an open padlock. Share it freely, anyone can lock
+              something for you.
+            </p>
+          </div>
+          <div className="flex items-start gap-3 rounded-lg bg-card p-4">
+            <IconBadge icon={Key01Icon} tone="text-violet-500 bg-violet-500/10" />
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <span className="font-medium text-foreground">Private key</span> is the only key that opens it. Keep it to yourself.
+            </p>
           </div>
         </div>
       </section>
@@ -396,28 +361,20 @@ export default function Home() {
           <SectionHead
             eyebrow="Workflow"
             title="From key pair to decrypted file in four steps."
-            body="Key, share, encrypt, decrypt. Each step is a tab in the app. No accounts, no sign-up."
-          />
-
-          {/* Timeline */}
-          <ol className="mt-14 grid gap-10 md:grid-cols-2 md:gap-x-10 lg:grid-cols-4 lg:gap-6">
+            body="Key, share, encrypt, decrypt. Each step is a tab in the app. No accounts, no sign-up." />
+          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="relative flex flex-col">
-                <div className="flex items-center">
-                  <span className={`relative z-10 inline-flex size-12 shrink-0 items-center justify-center rounded-2xl ring-4 ring-background ${s.tone}`}>
-                    <HugeiconsIcon icon={s.icon} size={22} />
-                  </span>
-                  {i < STEPS.length - 1 && <span className="ml-4 hidden h-px flex-1 border-t border-dashed border-border lg:block" />}
+              <li key={s.title} className="relative flex flex-col rounded-xl border border-border bg-card p-6">
+                <div className="flex items-center justify-between">
+                  <IconBadge icon={s.icon} tone={s.tone} />
+                  <span className="font-mono text-3xl font-semibold text-muted-foreground/30">0{i + 1}</span>
                 </div>
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
-                  <span className="text-xs text-muted-foreground">{s.tab} tab</span>
-                </div>
-                <h3 className="mt-1 text-lg font-semibold">{s.title}</h3>
+                <div className="mt-4 text-xs text-muted-foreground">{s.tab} tab</div>
+                <h3 className="mt-1 text-base font-semibold">{s.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
                   {s.chips.map((c) => (
-                    <span key={c} className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                    <span key={c} className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
                       {c}
                     </span>
                   ))}
@@ -426,20 +383,17 @@ export default function Home() {
             ))}
           </ol>
 
-          {/* Extras as a plain icon list */}
-          <div className="mt-16 border-t border-border pt-10">
-            <h3 className="text-sm font-semibold">Also in the app</h3>
-            <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-              {EXTRAS.map(([icon, t, b, tone]) => (
-                <li key={t} className="flex items-start gap-3">
-                  <HugeiconsIcon icon={icon} size={20} className={`mt-0.5 shrink-0 ${TONES[tone].badge.split(' bg-')[0]}`} />
-                  <div>
-                    <div className="text-sm font-medium">{t}</div>
-                    <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{b}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+          <h3 className="mt-12 text-sm font-semibold">Also in the app</h3>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {EXTRAS.map(([icon, t, b]) => (
+              <div key={t} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
+                <IconBadge icon={icon} />
+                <div>
+                  <div className="text-sm font-medium">{t}</div>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{b}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -457,79 +411,37 @@ export default function Home() {
       </section>
 
       {/* Security */}
-      <section id="security" className="relative border-t border-border bg-brand/[0.035]">
-        <div className="hero-glow pointer-events-none absolute inset-0 opacity-60" />
-        <div className={`${wrap} relative py-20`}>
+      <section id="security" className="border-t border-border bg-muted/20">
+        <div className={`${wrap} py-20`}>
           <SectionHead
             eyebrow="Security"
             title="Encrypted before it leaves the tab."
             body="Hybrid encryption on the browser’s own Web Crypto API. No third-party cryptography libraries. A small ZIP library is used only for local backups."
           />
 
-          {/* How a secret becomes a file */}
-          <ol className="mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
-            {FLOW.map(([n, d, tone], i) => (
-              <li key={n}>
-                <div className="flex items-center">
-                  <span className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${TONES[tone].badge}`}>
-                    {i + 1}
-                  </span>
-                  {i < FLOW.length - 1 && <span className="ml-3 hidden h-px flex-1 border-t border-dashed border-border md:block" />}
-                </div>
-                <div className="mt-4 font-mono text-base font-semibold">{n}</div>
-                <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-muted-foreground">{d}</p>
+          <ol className="mt-10 grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-4">
+            {FLOW.map(([n, d], i) => (
+              <li key={n} className="border-b border-border p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0">
+                <span className="text-xs text-muted-foreground">{i + 1}</span>
+                <div className="mt-1 font-mono text-base font-semibold">{n}</div>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
               </li>
             ))}
           </ol>
 
-          {/* Safeguards */}
-          <div className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <h3 className="text-2xl font-semibold tracking-tight text-balance">Six safeguards, built into every file.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Each one is enforced by the app itself. None of them depends on a server, an account or a setting you have to turn on.
-              </p>
-              <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6">
-                {[
-                  ['256-bit', 'AES-GCM content key'],
-                  ['600k', 'PBKDF2 iterations'],
-                  ['60s', 'Clipboard auto-clear'],
-                  ['0', 'Network calls'],
-                ].map(([k, v]) => (
-                  <div key={k}>
-                    <div className="font-mono text-xl font-semibold text-brand">{k}</div>
-                    <div className="mt-0.5 text-xs text-muted-foreground">{v}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <ul className="grid gap-x-10 sm:grid-cols-2">
-              {GUARANTEES.map(([icon, t, b, tone]) => (
-                <li key={t} className="flex gap-4 border-t border-border py-6">
-                  <IconBadge icon={icon} tone={TONES[tone].badge} />
-                  <div>
-                    <h4 className="text-[15px] font-semibold">{t}</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {GUARANTEES.map(([icon, t, b]) => (
+              <Card key={t} icon={icon} title={t} body={b} />
+            ))}
           </div>
 
-          {/* Technical details */}
-          <div className="mt-20">
-            <div className="flex items-center gap-3">
-              <HugeiconsIcon icon={SourceCodeIcon} size={20} className="text-sky-500" />
-              <h3 className="text-lg font-semibold">Technical details</h3>
-            </div>
-            <dl className="mt-5 grid gap-x-12 md:grid-cols-2">
-              {SPECS.map(([k, v, note]) => (
-                <div key={k} className="grid gap-1 border-t border-border py-3 sm:grid-cols-[170px_1fr] sm:gap-6">
+          <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card">
+            <h3 className="border-b border-border px-5 py-4 text-sm font-semibold">Technical details</h3>
+            <dl className="-mb-px grid md:grid-cols-2">
+              {SPECS.map(([k, v]) => (
+                <div key={k} className="grid gap-1 border-b border-border px-5 py-3 sm:grid-cols-[180px_1fr] sm:gap-4 md:odd:border-r">
                   <dt className="text-sm text-muted-foreground">{k}</dt>
-                  <dd className="text-sm">
-                    <span className="font-mono font-semibold">{v}</span>
-                    <span className="text-muted-foreground"> · {note}</span>
-                  </dd>
+                  <dd className="font-mono text-[13px]">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -545,25 +457,18 @@ export default function Home() {
             title="Built for teams that handle credentials."
             body="Anyone with a modern browser and an RSA key pair. Built for teams that hand over credentials without adding another hosted service."
           />
-          <div className="mt-12 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {AUDIENCE.map(([icon, t, b, tone], i) => (
-              <div key={t} className={`sm:px-6 ${i % 2 === 0 ? 'sm:pl-0' : 'sm:border-l sm:border-border'} lg:border-l lg:border-border lg:pl-6 ${i === 0 ? 'lg:border-l-0 lg:pl-0' : ''}`}>
-                <HugeiconsIcon icon={icon} size={26} className={TONES[tone].badge.split(' bg-')[0]} />
-                <h3 className="mt-4 text-base font-semibold">{t}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{b}</p>
-              </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {AUDIENCE.map(([icon, t, b]) => (
+              <Card key={t} icon={icon} title={t} body={b} />
             ))}
           </div>
-          <div className="mt-14 flex flex-col gap-3 rounded-2xl bg-muted/50 px-6 py-5 sm:flex-row sm:items-center sm:gap-6">
-            <span className="shrink-0 text-sm font-semibold">You will need</span>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              {NEEDS.map((n) => (
-                <li key={n} className="flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-brand" />
-                  {n}
-                </li>
-              ))}
-            </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-sm font-medium">You will need:</span>
+            {NEEDS.map((n) => (
+              <span key={n} className="rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
+                {n}
+              </span>
+            ))}
           </div>
         </div>
       </section>
