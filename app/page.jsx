@@ -1,7 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowRight01Icon,
-  BulbIcon,
   Cancel01Icon,
   BookOpen01Icon,
   Building03Icon,
@@ -141,14 +140,6 @@ const AUDIENCE = [
 ]
 
 const NEEDS = ['Browser with Web Crypto', 'OpenSSH ssh-rsa public keys', 'HTTPS or localhost for passkeys', 'Windows Hello / Touch ID (optional)']
-
-// What the app does not cover, written as practical advice.
-const PRACTICES = [
-  ['Confirm fingerprints', 'A fingerprint shows a file was made for your key, not who sent it. Check it with the sender.'],
-  ['Check file names', 'Content and sender details are authenticated. File name and type are not.'],
-  ['Store backups safely', 'A backup ZIP holds the private key in plain text.'],
-  ['Pick a strong vault password', 'It is what encrypts your key. The passkey is a local approval step.'],
-]
 
 /* ---------- building blocks ---------- */
 
@@ -525,43 +516,23 @@ export default function Home() {
             </ul>
           </div>
 
-          {/* Technical details and good practice */}
-          <div className="mt-20 grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-            <div>
-              <div className="flex items-center gap-3">
-                <HugeiconsIcon icon={SourceCodeIcon} size={20} className="text-sky-500" />
-                <h3 className="text-lg font-semibold">Technical details</h3>
-              </div>
-              <dl className="mt-5">
-                {SPECS.map(([k, v, note]) => (
-                  <div key={k} className="grid gap-1 border-t border-border py-3 sm:grid-cols-[170px_1fr] sm:gap-6">
-                    <dt className="text-sm text-muted-foreground">{k}</dt>
-                    <dd className="text-sm">
-                      <span className="font-mono font-semibold">{v}</span>
-                      <span className="text-muted-foreground"> · {note}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+          {/* Technical details */}
+          <div className="mt-20">
+            <div className="flex items-center gap-3">
+              <HugeiconsIcon icon={SourceCodeIcon} size={20} className="text-sky-500" />
+              <h3 className="text-lg font-semibold">Technical details</h3>
             </div>
-
-            <div>
-              <div className="flex items-center gap-3">
-                <HugeiconsIcon icon={BulbIcon} size={20} className="text-amber-500" />
-                <h3 className="text-lg font-semibold">Good practice</h3>
-              </div>
-              <ol className="mt-5 space-y-6 border-l-2 border-amber-500/40 pl-6">
-                {PRACTICES.map(([t, b], i) => (
-                  <li key={t} className="relative">
-                    <span className="absolute top-0.5 -left-[35px] inline-flex size-5 items-center justify-center rounded-full bg-amber-500 text-[11px] font-semibold text-white dark:text-zinc-950">
-                      {i + 1}
-                    </span>
-                    <div className="text-sm font-semibold">{t}</div>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <dl className="mt-5 grid gap-x-12 md:grid-cols-2">
+              {SPECS.map(([k, v, note]) => (
+                <div key={k} className="grid gap-1 border-t border-border py-3 sm:grid-cols-[170px_1fr] sm:gap-6">
+                  <dt className="text-sm text-muted-foreground">{k}</dt>
+                  <dd className="text-sm">
+                    <span className="font-mono font-semibold">{v}</span>
+                    <span className="text-muted-foreground"> · {note}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
