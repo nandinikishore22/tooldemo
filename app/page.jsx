@@ -155,12 +155,14 @@ const PRACTICES = [
 // Content width grows with the screen so large monitors don't show wide empty sides.
 const wrap = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl 2xl:max-w-[1440px] 3xl:max-w-[1600px]'
 
-function SectionHead({ eyebrow, title, body }) {
+// Two-tone heading: a short label in full colour, then the point in muted text.
+function SectionHead({ title, lead, body }) {
   return (
-    <div className="max-w-2xl">
-      {eyebrow && <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-brand uppercase">{eyebrow}</p>}
-      <h2 className="text-3xl font-semibold tracking-tight text-balance">{title}</h2>
-      {body && <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">{body}</p>}
+    <div className="max-w-3xl">
+      <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl sm:leading-[1.15]">
+        {title}. <span className="text-muted-foreground">{lead}</span>
+      </h2>
+      {body && <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty">{body}</p>}
     </div>
   )
 }
@@ -327,8 +329,8 @@ export default function Home() {
       {/* Overview */}
       <section id="overview" className={`${wrap} py-20`}>
         <SectionHead
-          eyebrow="Overview"
-          title="Credentials deserve better than a chat thread."
+          title="Overview"
+          lead="Credentials deserve better than a chat thread."
           body="A secret sharing tool for teams that runs entirely in the browser, using the public keys your engineers already have."
         />
 
@@ -403,8 +405,8 @@ export default function Home() {
       <section id="how" className="border-y border-border bg-muted/20">
         <div className={`${wrap} py-20`}>
           <SectionHead
-            eyebrow="Workflow"
-            title="From key pair to decrypted file in four steps."
+            title="Workflow"
+            lead="From key pair to decrypted file in four steps."
             body="Key, share, encrypt, decrypt. Each step is a tab in the app. No accounts, no sign-up."
           />
 
@@ -456,8 +458,8 @@ export default function Home() {
       {/* Demo */}
       <section id="demo" className={`${wrap} py-20`}>
         <SectionHead
-          eyebrow="Live demo"
-          title="Run the full flow in your browser."
+          title="Live demo"
+          lead="Run the full flow right here, in your browser."
           body="Same encryption and file format as the app. A temporary key pair is created in this tab and discarded when you leave. Nothing is sent anywhere."
         />
         <div className="mt-10">
@@ -470,8 +472,8 @@ export default function Home() {
         <div className="hero-glow pointer-events-none absolute inset-0 opacity-60" />
         <div className={`${wrap} relative py-20`}>
           <SectionHead
-            eyebrow="Security"
-            title="Encrypted before it leaves the tab."
+            title="Security model"
+            lead="Your data is encrypted in the browser, before anything is sent."
             body="Hybrid encryption on the browser’s own Web Crypto API. No third-party cryptography libraries. A small ZIP library is used only for local backups."
           />
 
@@ -570,9 +572,9 @@ export default function Home() {
       <section id="audience" className="border-t border-border">
         <div className={`${wrap} py-20`}>
           <SectionHead
-            eyebrow="Use cases"
-            title="Built for teams that handle credentials."
-            body="Anyone with a modern browser and an RSA key pair. Built for teams that hand over credentials without adding another hosted service."
+            title="Use cases"
+            lead="Built for teams that hand over credentials every day."
+            body="Anyone with a modern browser and an RSA key pair can use it, without adding another hosted service."
           />
           <div className="mt-12 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {AUDIENCE.map(([icon, t, b, tone], i) => (
