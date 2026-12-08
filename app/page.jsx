@@ -35,12 +35,12 @@ import { toolUrl } from './site'
 
 // Colour sets used to give each card its own accent. Full class names so Tailwind keeps them.
 const TONES = {
-  violet: { badge: 'text-violet-600 dark:text-violet-400 bg-violet-500/10', wash: 'from-violet-500/[0.07]', bar: 'bg-violet-500' },
-  sky: { badge: 'text-sky-600 dark:text-sky-400 bg-sky-500/10', wash: 'from-sky-500/[0.07]', bar: 'bg-sky-500' },
-  emerald: { badge: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10', wash: 'from-emerald-500/[0.07]', bar: 'bg-emerald-500' },
-  amber: { badge: 'text-amber-600 dark:text-amber-400 bg-amber-500/10', wash: 'from-amber-500/[0.07]', bar: 'bg-amber-500' },
-  rose: { badge: 'text-rose-600 dark:text-rose-400 bg-rose-500/10', wash: 'from-rose-500/[0.07]', bar: 'bg-rose-500' },
-  teal: { badge: 'text-teal-600 dark:text-teal-400 bg-teal-500/10', wash: 'from-teal-500/[0.07]', bar: 'bg-teal-500' },
+  violet: { badge: 'text-violet-600 dark:text-violet-400 bg-violet-500/10', wash: 'from-violet-500/[0.07]' },
+  sky: { badge: 'text-sky-600 dark:text-sky-400 bg-sky-500/10', wash: 'from-sky-500/[0.07]' },
+  emerald: { badge: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10', wash: 'from-emerald-500/[0.07]' },
+  amber: { badge: 'text-amber-600 dark:text-amber-400 bg-amber-500/10', wash: 'from-amber-500/[0.07]' },
+  rose: { badge: 'text-rose-600 dark:text-rose-400 bg-rose-500/10', wash: 'from-rose-500/[0.07]' },
+  teal: { badge: 'text-teal-600 dark:text-teal-400 bg-teal-500/10', wash: 'from-teal-500/[0.07]' },
 }
 
 const NAV = [
@@ -245,9 +245,9 @@ export default function Home() {
         <div className={`${wrap} relative grid items-center gap-14 pt-16 pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:pt-28 lg:pb-24`}>
           <div>
             <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
-              Share credentials with your team.{' '}
+              Share credentials with your team,{' '}
               <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-sky-500 bg-clip-text text-transparent">
-                Encrypted before they leave the browser.
+                encrypted before they leave the browser
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
@@ -343,7 +343,7 @@ export default function Home() {
       <section id="overview" className={`${wrap} py-20`}>
         <SectionHead
           eyebrow="Overview"
-          title="Credentials deserve better than a chat thread."
+          title="Credentials deserve better than a chat thread"
           body="A secret sharing tool for teams that runs entirely in the browser, using the public keys your engineers already have."
         />
         <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -376,7 +376,7 @@ export default function Home() {
         <div className={`${wrap} py-20`}>
           <SectionHead
             eyebrow="Workflow"
-            title="From key pair to decrypted file in four steps."
+            title="From key pair to decrypted file in four steps"
             body="Key, share, encrypt, decrypt. Each step is a tab in the app. No accounts, no sign-up." />
           <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
@@ -453,7 +453,7 @@ export default function Home() {
       <section id="demo" className={`${wrap} py-20`}>
         <SectionHead
           eyebrow="Live demo"
-          title="Run the full flow in your browser."
+          title="Run the full flow in your browser"
           body="Same encryption and file format as the app. A temporary key pair is created in this tab and discarded when you leave. Nothing is sent anywhere."
         />
         <div className="mt-10">
@@ -468,7 +468,7 @@ export default function Home() {
           <p className="mx-auto max-w-4xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
             Nothing leaves your browser{' '}
             <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-sky-500 bg-clip-text text-transparent">
-              except one sealed file.
+              except one sealed file
             </span>
           </p>
           <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
@@ -488,7 +488,7 @@ export default function Home() {
         <div className={`${wrap} relative py-20`}>
           <SectionHead
             eyebrow="Security"
-            title="Encrypted before it leaves the tab."
+            title="Encrypted before it leaves the tab"
             body="Hybrid encryption on the browser’s own Web Crypto API. No third-party cryptography libraries. A small ZIP library is used only for local backups."
           />
 
@@ -496,7 +496,6 @@ export default function Home() {
           <ol className="mt-10 grid gap-3 md:grid-cols-4">
             {FLOW.map(([n, d, tone], i) => (
               <li key={n} className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
-                <span className={`absolute inset-x-0 top-0 h-1 ${TONES[tone].bar}`} />
                 <div className="flex items-center gap-2">
                   <span className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold ${TONES[tone].badge}`}>{i + 1}</span>
                   <span className="font-mono text-sm font-semibold">{n}</span>
@@ -538,7 +537,7 @@ export default function Home() {
         <div className={`${wrap} py-20`}>
           <SectionHead
             eyebrow="Use cases"
-            title="Built for teams that handle credentials."
+            title="Built for teams that handle credentials"
             body="Anyone with a modern browser and an RSA key pair. Built for teams that hand over credentials without adding another hosted service."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
