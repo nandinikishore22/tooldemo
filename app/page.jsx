@@ -253,11 +253,7 @@ export default function Home() {
         <div className="hero-grid pointer-events-none absolute inset-0" />
         <div className={`${wrap} relative grid items-center gap-14 pt-16 pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:pt-28 lg:pb-24`}>
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-              Browser-only · No backend · No uploads
-            </span>
-            <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+            <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
               Share credentials with your team.{' '}
               <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-sky-500 bg-clip-text text-transparent">
                 Encrypted before they leave the browser.
