@@ -399,18 +399,53 @@ export default function Home() {
             ))}
           </ol>
 
-          <h3 className="mt-12 text-sm font-semibold">Also in the app</h3>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Screenshot of the real app */}
+          <figure className="relative mx-auto mt-16 max-w-5xl">
+            <div className="absolute -inset-x-6 -inset-y-8 rounded-[2rem] bg-gradient-to-br from-violet-500/15 via-transparent to-teal-500/15 blur-2xl" />
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-black/10">
+              <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+                <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="ml-3 text-xs text-muted-foreground">Krypt</span>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/screens/krypt-app-light.webp"
+                alt="The Krypt app on the Encrypt tab, with a recipient selected and a secret ready to encrypt"
+                width={1600}
+                height={1176}
+                loading="lazy"
+                className="block w-full dark:hidden"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/screens/krypt-app-dark.webp"
+                alt="The Krypt app on the Encrypt tab, with a recipient selected and a secret ready to encrypt"
+                width={1600}
+                height={1176}
+                loading="lazy"
+                className="hidden w-full dark:block"
+              />
+            </div>
+            <figcaption className="relative mt-4 text-center text-sm text-muted-foreground">
+              The Krypt app, Encrypt tab. Shown with a demo teammate and placeholder values.
+            </figcaption>
+          </figure>
+
+          {/* Other features, as a plain list */}
+          <h3 className="mt-16 text-sm font-semibold">Also in the app</h3>
+          <ul className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {EXTRAS.map(([icon, t, b, tone]) => (
-              <div key={t} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
-                <IconBadge icon={icon} tone={TONES[tone].badge} />
+              <li key={t} className="flex items-start gap-3">
+                <HugeiconsIcon icon={icon} size={20} className={`mt-0.5 shrink-0 ${TONES[tone].badge.split(' bg-')[0]}`} />
                 <div>
                   <div className="text-sm font-medium">{t}</div>
-                  <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{b}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{b}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -423,6 +458,27 @@ export default function Home() {
         />
         <div className="mt-10">
           <Demo toolUrl={toolUrl} />
+        </div>
+      </section>
+
+      {/* Breather: one statement between the demo and the security detail */}
+      <section className="relative overflow-hidden border-t border-border">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-sky-500/10" />
+        <div className={`${wrap} relative py-20 text-center sm:py-24`}>
+          <p className="mx-auto max-w-4xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+            Nothing leaves your browser{' '}
+            <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-sky-500 bg-clip-text text-transparent">
+              except one sealed file.
+            </span>
+          </p>
+          <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
+            {['No accounts', 'No uploads', 'No server to trust', 'No third-party crypto'].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
