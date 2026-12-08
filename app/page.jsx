@@ -1,15 +1,17 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowRight02Icon,
+  ArrowRight01Icon,
   BulbIcon,
+  Cancel01Icon,
   BookOpen01Icon,
   Building03Icon,
-  Chatting01Icon,
   CodeIcon,
   ComputerTerminal01Icon,
   CpuIcon,
   Exchange01Icon,
   FileKeyIcon,
+  FileLockedIcon,
   FileZipIcon,
   FingerPrintIcon,
   Key01Icon,
@@ -18,11 +20,11 @@ import {
   PasswordValidationIcon,
   SecurityCheckIcon,
   SourceCodeIcon,
-  ServerStack01Icon,
   Settings01Icon,
   Shield01Icon,
   ShieldKeyIcon,
   SquareUnlock01Icon,
+  Tick02Icon,
   UserGroupIcon,
   UserShield01Icon,
   WifiOff01Icon,
@@ -52,25 +54,11 @@ const NAV = [
   { href: '#audience', label: 'Use cases' },
 ]
 
-const PROBLEMS = [
-  {
-    icon: Chatting01Icon,
-    tone: 'rose',
-    title: 'Secrets leak into chat',
-    body: 'API keys and .env files get pasted into Slack and email, and stay there in plain text.',
-  },
-  {
-    icon: ServerStack01Icon,
-    tone: 'amber',
-    title: 'Share tools need a server',
-    body: 'Most “secure share” services route your data through their servers. Krypt sends nothing anywhere.',
-  },
-  {
-    icon: Key01Icon,
-    tone: 'emerald',
-    title: 'Your team already has keys',
-    body: 'Use the ssh-rsa keys engineers already have, or create a new pair in the browser in seconds.',
-  },
+// Before and after, for the overview comparison.
+const COMPARE = [
+  ['Secrets get pasted into chat and email, and stay there in plain text.', 'Only a sealed file is sent. Only the intended key can open it.'],
+  ['“Secure share” services route your data through their servers.', 'Everything runs in the browser. Nothing is uploaded.'],
+  ['Another account, another tool, another vendor to review.', 'Uses the ssh-rsa keys your team already has. No accounts.'],
 ]
 
 // Icons and colours match the tabs in the Krypt app itself.
@@ -355,27 +343,70 @@ export default function Home() {
           title="Credentials deserve better than a chat thread."
           body="A secret sharing tool for teams that runs entirely in the browser, using the public keys your engineers already have."
         />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {PROBLEMS.map((p) => (
-            <Card key={p.title} {...p} />
-          ))}
+
+        {/* Before and after */}
+        <div className="mt-12 grid md:grid-cols-2">
+          <div className="md:pr-10">
+            <div className="text-xs font-semibold tracking-[0.14em] text-rose-500 uppercase">The usual way</div>
+            <ul className="mt-5 space-y-5">
+              {COMPARE.map(([bad]) => (
+                <li key={bad} className="flex gap-3 text-[15px] leading-relaxed text-muted-foreground">
+                  <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-rose-500/10 text-rose-500">
+                    <HugeiconsIcon icon={Cancel01Icon} size={14} />
+                  </span>
+                  {bad}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-10 border-t border-border pt-10 md:mt-0 md:border-t-0 md:border-l md:pt-0 md:pl-10">
+            <div className="text-xs font-semibold tracking-[0.14em] text-emerald-500 uppercase">With Krypt</div>
+            <ul className="mt-5 space-y-5">
+              {COMPARE.map(([, good]) => (
+                <li key={good} className="flex gap-3 text-[15px] leading-relaxed">
+                  <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
+                    <HugeiconsIcon icon={Tick02Icon} size={14} />
+                  </span>
+                  {good}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Keys explained */}
-        <div className="mt-4 grid gap-4 rounded-xl border border-border bg-muted/40 p-4 sm:grid-cols-[auto_1fr_1fr] sm:items-center sm:p-5">
-          <div className="text-sm font-semibold sm:pr-4">How keys work</div>
-          <div className="flex items-start gap-3 rounded-lg bg-card p-4">
-            <IconBadge icon={SquareUnlock01Icon} tone="text-emerald-500 bg-emerald-500/10" />
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              <span className="font-medium text-foreground">Public key</span> is an open padlock. Share it freely, anyone can lock
-              something for you.
-            </p>
-          </div>
-          <div className="flex items-start gap-3 rounded-lg bg-card p-4">
-            <IconBadge icon={Key01Icon} tone="text-violet-500 bg-violet-500/10" />
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              <span className="font-medium text-foreground">Private key</span> is the only key that opens it. Keep it to yourself.
-            </p>
+        {/* Keys explained as a small diagram */}
+        <div className="mt-16 rounded-2xl bg-gradient-to-r from-emerald-500/[0.07] via-transparent to-violet-500/[0.07] px-6 py-8 sm:px-10">
+          <div className="text-sm font-semibold">How keys work</div>
+          <div className="mt-6 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-4">
+            <div className="flex items-center gap-3 md:flex-1">
+              <IconBadge icon={SquareUnlock01Icon} tone={TONES.emerald.badge} />
+              <div>
+                <div className="text-sm font-semibold">Public key</div>
+                <div className="text-sm text-muted-foreground">An open padlock. Share it freely.</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-muted-foreground md:flex-col md:gap-1">
+              <span>locks</span>
+              <HugeiconsIcon icon={ArrowRight01Icon} size={16} className="rotate-90 md:rotate-0" />
+            </div>
+            <div className="flex items-center gap-3 md:flex-1 md:justify-center">
+              <IconBadge icon={FileLockedIcon} tone={TONES.sky.badge} />
+              <div>
+                <div className="font-mono text-sm font-semibold">secret.encrypted.txt</div>
+                <div className="text-sm text-muted-foreground">Safe to send anywhere.</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-muted-foreground md:flex-col md:gap-1">
+              <span>opens with</span>
+              <HugeiconsIcon icon={ArrowRight01Icon} size={16} className="rotate-90 md:rotate-0" />
+            </div>
+            <div className="flex items-center gap-3 md:flex-1 md:justify-end">
+              <IconBadge icon={Key01Icon} tone={TONES.violet.badge} />
+              <div>
+                <div className="text-sm font-semibold">Private key</div>
+                <div className="text-sm text-muted-foreground">Only you have it. Keep it to yourself.</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -386,20 +417,28 @@ export default function Home() {
           <SectionHead
             eyebrow="Workflow"
             title="From key pair to decrypted file in four steps."
-            body="Key, share, encrypt, decrypt. Each step is a tab in the app. No accounts, no sign-up." />
-          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            body="Key, share, encrypt, decrypt. Each step is a tab in the app. No accounts, no sign-up."
+          />
+
+          {/* Timeline */}
+          <ol className="mt-14 grid gap-10 md:grid-cols-2 md:gap-x-10 lg:grid-cols-4 lg:gap-6">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="relative flex flex-col rounded-xl border border-border bg-card p-6">
-                <div className="flex items-center justify-between">
-                  <IconBadge icon={s.icon} tone={s.tone} />
-                  <span className="font-mono text-3xl font-semibold text-muted-foreground/30">0{i + 1}</span>
+              <li key={s.title} className="relative flex flex-col">
+                <div className="flex items-center">
+                  <span className={`relative z-10 inline-flex size-12 shrink-0 items-center justify-center rounded-2xl ring-4 ring-background ${s.tone}`}>
+                    <HugeiconsIcon icon={s.icon} size={22} />
+                  </span>
+                  {i < STEPS.length - 1 && <span className="ml-4 hidden h-px flex-1 border-t border-dashed border-border lg:block" />}
                 </div>
-                <div className="mt-4 text-xs text-muted-foreground">{s.tab} tab</div>
-                <h3 className="mt-1 text-base font-semibold">{s.title}</h3>
+                <div className="mt-5 flex items-baseline gap-2">
+                  <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                  <span className="text-xs text-muted-foreground">{s.tab} tab</span>
+                </div>
+                <h3 className="mt-1 text-lg font-semibold">{s.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-                <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                <div className="mt-4 flex flex-wrap gap-1.5">
                   {s.chips.map((c) => (
-                    <span key={c} className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                    <span key={c} className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                       {c}
                     </span>
                   ))}
@@ -408,17 +447,20 @@ export default function Home() {
             ))}
           </ol>
 
-          <h3 className="mt-12 text-sm font-semibold">Also in the app</h3>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {EXTRAS.map(([icon, t, b, tone]) => (
-              <div key={t} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
-                <IconBadge icon={icon} tone={TONES[tone].badge} />
-                <div>
-                  <div className="text-sm font-medium">{t}</div>
-                  <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{b}</p>
-                </div>
-              </div>
-            ))}
+          {/* Extras as a plain icon list */}
+          <div className="mt-16 border-t border-border pt-10">
+            <h3 className="text-sm font-semibold">Also in the app</h3>
+            <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              {EXTRAS.map(([icon, t, b, tone]) => (
+                <li key={t} className="flex items-start gap-3">
+                  <HugeiconsIcon icon={icon} size={20} className={`mt-0.5 shrink-0 ${TONES[tone].badge.split(' bg-')[0]}`} />
+                  <div>
+                    <div className="text-sm font-medium">{t}</div>
+                    <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{b}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -510,18 +552,25 @@ export default function Home() {
             title="Built for teams that handle credentials."
             body="Anyone with a modern browser and an RSA key pair. Built for teams that hand over credentials without adding another hosted service."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {AUDIENCE.map(([icon, t, b, tone]) => (
-              <Card key={t} icon={icon} title={t} body={b} tone={tone} />
+          <div className="mt-12 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {AUDIENCE.map(([icon, t, b, tone], i) => (
+              <div key={t} className={`sm:px-6 ${i % 2 === 0 ? 'sm:pl-0' : 'sm:border-l sm:border-border'} lg:border-l lg:border-border lg:pl-6 ${i === 0 ? 'lg:border-l-0 lg:pl-0' : ''}`}>
+                <HugeiconsIcon icon={icon} size={26} className={TONES[tone].badge.split(' bg-')[0]} />
+                <h3 className="mt-4 text-base font-semibold">{t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{b}</p>
+              </div>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-sm font-medium">You will need:</span>
-            {NEEDS.map((n) => (
-              <span key={n} className="rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
-                {n}
-              </span>
-            ))}
+          <div className="mt-14 flex flex-col gap-3 rounded-2xl bg-muted/50 px-6 py-5 sm:flex-row sm:items-center sm:gap-6">
+            <span className="shrink-0 text-sm font-semibold">You will need</span>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+              {NEEDS.map((n) => (
+                <li key={n} className="flex items-center gap-2">
+                  <span className="size-1.5 rounded-full bg-brand" />
+                  {n}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
