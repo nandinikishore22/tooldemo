@@ -1,6 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  ArrowRight02Icon,
   ArrowRight01Icon,
   BulbIcon,
   Cancel01Icon,
@@ -93,7 +92,7 @@ const STEPS = [
     tab: 'Decrypt',
     title: 'Decrypt and open',
     body: 'Upload or paste the file and decrypt with your vault key or a pasted private key.',
-    chips: ['Fingerprint check', 'Integrity check', 'OpenSSH / PKCS#8', 'sky'],
+    chips: ['Fingerprint check', 'Integrity check', 'OpenSSH / PKCS#8'],
   },
 ]
 
@@ -116,7 +115,7 @@ const GUARANTEES = [
   [WifiOff01Icon, 'No backend', 'Runs in the browser with the Web Crypto API. Nothing is uploaded, logged or proxied.', 'emerald'],
   [ShieldKeyIcon, 'Hybrid encryption', 'A one-time AES-256-GCM key, wrapped with the receiver’s RSA-OAEP (SHA-256) public key.', 'violet'],
   [SecurityCheckIcon, 'Tamper detection', 'Sender details are bound as AES-GCM additional data. Any change makes decryption fail.', 'rose'],
-  [FingerPrintIcon, 'Fingerprint check', 'The receiver’s key fingerprint is checked against the private key before decrypting.'],
+  [FingerPrintIcon, 'Fingerprint check', 'The receiver’s key fingerprint is checked against the private key before decrypting.', 'sky'],
   [PasswordValidationIcon, 'Password-protected vault', 'Private key stored with AES-256-GCM, using PBKDF2-SHA-256 at 600,000 iterations.', 'amber'],
   [CpuIcon, 'Keys stay in memory', 'Cleared on Lock or refresh, never displayed. Copying needs a passkey; the clipboard clears after 60s.', 'teal'],
 ]
@@ -181,17 +180,6 @@ function IconBadge({ icon, tone = TONES.violet.badge }) {
     <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg ${tone}`}>
       <HugeiconsIcon icon={icon} size={20} />
     </span>
-  )
-}
-
-function Card({ icon, title, body, tone = 'violet' }) {
-  const t = TONES[tone]
-  return (
-    <div className={`rounded-xl border border-border bg-card bg-gradient-to-b ${t.wash} to-transparent to-60% p-6 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg hover:shadow-black/5`}>
-      <IconBadge icon={icon} tone={t.badge} />
-      <h3 className="mt-4 text-base font-semibold">{title}</h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
-    </div>
   )
 }
 
@@ -488,58 +476,92 @@ export default function Home() {
           />
 
           {/* How a secret becomes a file */}
-          <ol className="mt-10 grid gap-3 md:grid-cols-4">
+          <ol className="mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
             {FLOW.map(([n, d, tone], i) => (
-              <li key={n} className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
-                <span className={`absolute inset-x-0 top-0 h-1 ${TONES[tone].bar}`} />
-                <div className="flex items-center gap-2">
-                  <span className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold ${TONES[tone].badge}`}>{i + 1}</span>
-                  <span className="font-mono text-sm font-semibold">{n}</span>
+              <li key={n}>
+                <div className="flex items-center">
+                  <span className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${TONES[tone].badge}`}>
+                    {i + 1}
+                  </span>
+                  {i < FLOW.length - 1 && <span className="ml-3 hidden h-px flex-1 border-t border-dashed border-border md:block" />}
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
-                {i < FLOW.length - 1 && (
-                  <HugeiconsIcon icon={ArrowRight02Icon} size={16} className="absolute top-5 right-4 hidden text-muted-foreground/50 md:block" />
-                )}
+                <div className="mt-4 font-mono text-base font-semibold">{n}</div>
+                <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-muted-foreground">{d}</p>
               </li>
             ))}
           </ol>
 
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {GUARANTEES.map(([icon, t, b, tone]) => (
-              <Card key={t} icon={icon} title={t} body={b} tone={tone} />
-            ))}
+          {/* Safeguards */}
+          <div className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h3 className="text-2xl font-semibold tracking-tight text-balance">Six safeguards, built into every file.</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Each one is enforced by the app itself. None of them depends on a server, an account or a setting you have to turn on.
+              </p>
+              <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6">
+                {[
+                  ['256-bit', 'AES-GCM content key'],
+                  ['600k', 'PBKDF2 iterations'],
+                  ['60s', 'Clipboard auto-clear'],
+                  ['0', 'Network calls'],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <div className="font-mono text-xl font-semibold text-brand">{k}</div>
+                    <div className="mt-0.5 text-xs text-muted-foreground">{v}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
+              {GUARANTEES.map(([icon, t, b, tone]) => (
+                <li key={t} className="flex gap-4 border-t border-border py-6">
+                  <IconBadge icon={icon} tone={TONES[tone].badge} />
+                  <div>
+                    <h4 className="text-[15px] font-semibold">{t}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Technical details, always visible */}
-          <div className="mt-12 flex items-center gap-3">
-            <IconBadge icon={SourceCodeIcon} tone={TONES.sky.badge} />
-            <h3 className="text-lg font-semibold">Technical details</h3>
-          </div>
-          <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {SPECS.map(([k, v, note]) => (
-              <div key={k} className="rounded-xl border border-border bg-card p-4">
-                <dt className="text-xs text-muted-foreground">{k}</dt>
-                <dd className="mt-1.5 font-mono text-sm font-semibold">{v}</dd>
-                <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{note}</dd>
+          {/* Technical details and good practice */}
+          <div className="mt-20 grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+            <div>
+              <div className="flex items-center gap-3">
+                <HugeiconsIcon icon={SourceCodeIcon} size={20} className="text-sky-500" />
+                <h3 className="text-lg font-semibold">Technical details</h3>
               </div>
-            ))}
-          </dl>
+              <dl className="mt-5">
+                {SPECS.map(([k, v, note]) => (
+                  <div key={k} className="grid gap-1 border-t border-border py-3 sm:grid-cols-[170px_1fr] sm:gap-6">
+                    <dt className="text-sm text-muted-foreground">{k}</dt>
+                    <dd className="text-sm">
+                      <span className="font-mono font-semibold">{v}</span>
+                      <span className="text-muted-foreground"> · {note}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
-          {/* Good practice */}
-          <div className="mt-12 flex items-center gap-3">
-            <IconBadge icon={BulbIcon} tone={TONES.amber.badge} />
-            <h3 className="text-lg font-semibold">Good practice</h3>
-          </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {PRACTICES.map(([t, b], i) => (
-              <div key={t} className="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold">
-                  <span className="font-mono text-xs text-amber-600 dark:text-amber-400">0{i + 1}</span>
-                  {t}
-                </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{b}</p>
+            <div>
+              <div className="flex items-center gap-3">
+                <HugeiconsIcon icon={BulbIcon} size={20} className="text-amber-500" />
+                <h3 className="text-lg font-semibold">Good practice</h3>
               </div>
-            ))}
+              <ol className="mt-5 space-y-6 border-l-2 border-amber-500/40 pl-6">
+                {PRACTICES.map(([t, b], i) => (
+                  <li key={t} className="relative">
+                    <span className="absolute top-0.5 -left-[35px] inline-flex size-5 items-center justify-center rounded-full bg-amber-500 text-[11px] font-semibold text-white dark:text-zinc-950">
+                      {i + 1}
+                    </span>
+                    <div className="text-sm font-semibold">{t}</div>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
