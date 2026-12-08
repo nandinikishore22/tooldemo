@@ -1,5 +1,31 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { FileKeyIcon, LockKeyIcon, Settings01Icon, UserGroupIcon } from '@hugeicons/core-free-icons'
+import {
+  Alert02Icon,
+  ArrowDown01Icon,
+  BookOpen01Icon,
+  Building03Icon,
+  Chatting01Icon,
+  CodeIcon,
+  ComputerTerminal01Icon,
+  CpuIcon,
+  Exchange01Icon,
+  FileKeyIcon,
+  FileZipIcon,
+  FingerPrintIcon,
+  Key01Icon,
+  LockedIcon,
+  LockKeyIcon,
+  PasswordValidationIcon,
+  SecurityCheckIcon,
+  ServerStack01Icon,
+  Settings01Icon,
+  Shield01Icon,
+  ShieldKeyIcon,
+  SquareUnlock01Icon,
+  UserGroupIcon,
+  UserShield01Icon,
+  WifiOff01Icon,
+} from '@hugeicons/core-free-icons'
 import { ThemeToggle } from './ThemeToggle'
 import { MobileMenu } from './MobileMenu'
 import { Demo } from './Demo'
@@ -17,16 +43,19 @@ const NAV = [
 
 const PROBLEMS = [
   {
-    title: 'Secrets end up in chat and email.',
-    body: 'API keys, .env files and keystores get pasted into Slack threads and inboxes, and stay there in plain text.',
+    icon: Chatting01Icon,
+    title: 'Secrets leak into chat',
+    body: 'API keys and .env files get pasted into Slack and email, and stay there in plain text.',
   },
   {
-    title: 'Most sharing tools need a server.',
-    body: 'Even “secure share” services route your data through someone else’s infrastructure. Krypt does not send it anywhere.',
+    icon: ServerStack01Icon,
+    title: 'Share tools need a server',
+    body: 'Most “secure share” services route your data through their servers. Krypt sends nothing anywhere.',
   },
   {
-    title: 'Your team already has keys.',
-    body: 'Many engineers already have an ssh-rsa key pair. Krypt can use those keys, or create a new pair in the browser in a few seconds.',
+    icon: Key01Icon,
+    title: 'Your team already has keys',
+    body: 'Use the ssh-rsa keys engineers already have, or create a new pair in the browser in seconds.',
   },
 ]
 
@@ -34,49 +63,60 @@ const PROBLEMS = [
 const STEPS = [
   {
     icon: Settings01Icon,
-    tone: 'text-emerald-500',
+    tone: 'text-emerald-500 bg-emerald-500/10',
     tab: 'Configs',
     title: 'Create your key',
-    body: 'Generate an RSA key pair in the browser. Set a vault password of at least 10 characters, which encrypts the private key, and approve with a passkey such as Windows Hello or Touch ID.',
+    body: 'Generate an RSA key pair in the browser, encrypted with your vault password.',
+    chips: ['RSA 2048', 'Password 10+ chars', 'Passkey approval'],
   },
   {
     icon: UserGroupIcon,
-    tone: 'text-amber-500',
+    tone: 'text-amber-500 bg-amber-500/10',
     tab: 'Team Keys',
     title: 'Share and add keys',
-    body: 'Copy or share your public key from Configs. Add teammates’ ssh-rsa keys in Team Keys, where each is saved with its fingerprint. Only public keys are stored.',
+    body: 'Share your public key from Configs. Add teammates’ ssh-rsa keys in Team Keys.',
+    chips: ['Public keys only', 'Saved with fingerprint'],
   },
   {
     icon: LockKeyIcon,
-    tone: 'text-violet-500',
+    tone: 'text-violet-500 bg-violet-500/10',
     tab: 'Encrypt',
     title: 'Encrypt and send',
-    body: 'Pick a teammate, paste text or choose a file (.env, .txt, .json, .jks, .keystore), then copy the result or download it as secret.encrypted.txt and send it over any channel.',
+    body: 'Pick a teammate, paste text or choose a file, then copy or download the result.',
+    chips: ['.env .txt .json .jks .keystore', 'secret.encrypted.txt'],
   },
   {
     icon: FileKeyIcon,
-    tone: 'text-teal-500',
+    tone: 'text-teal-500 bg-teal-500/10',
     tab: 'Decrypt',
     title: 'Decrypt and open',
-    body: 'The receiver uploads or pastes the file and decrypts it with their vault key, or with a pasted OpenSSH or PKCS#8 private key. The fingerprint and integrity are checked first.',
+    body: 'Upload or paste the file and decrypt with your vault key or a pasted private key.',
+    chips: ['Fingerprint check', 'Integrity check', 'OpenSSH / PKCS#8'],
   },
 ]
 
 // Other features of the Krypt app, taken from its Configs and Team Keys tabs.
 const EXTRAS = [
-  ['Backup and restore', 'Download your key pair as a ZIP after passkey approval, and import it again on another browser with a new vault password.'],
-  ['Team key import and export', 'Move your saved team keys between browsers as a JSON file.'],
-  ['Existing SSH keys', 'A built-in guide shows how to find or create an ssh-rsa key on macOS, Linux and Windows.'],
-  ['Lock and delete', 'Lock the vault to clear the key from memory, or delete the key pair from this browser.'],
+  [FileZipIcon, 'Backup and restore', 'ZIP backup after passkey approval. Restore it on another browser.'],
+  [Exchange01Icon, 'Import and export', 'Move saved team keys between browsers as a JSON file.'],
+  [BookOpen01Icon, 'Existing SSH keys', 'Built-in guide for macOS, Linux and Windows.'],
+  [LockedIcon, 'Lock and delete', 'Clear the key from memory, or remove it from this browser.'],
+]
+
+const FLOW = [
+  ['Plain text', 'Text or file, held only in the tab’s memory.'],
+  ['AES-256-GCM', 'A one-time key encrypts the content and binds the sender details.'],
+  ['RSA-OAEP', 'The one-time key is encrypted with the receiver’s public key.'],
+  ['.encrypted.txt', 'One file, safe to send over any channel.'],
 ]
 
 const GUARANTEES = [
-  ['No backend', 'Encryption and decryption run in the browser with the native Web Crypto API. Nothing is uploaded, logged or proxied.'],
-  ['Hybrid encryption', 'A one-time AES-256-GCM key encrypts the content. That key is then encrypted with the receiver’s RSA-OAEP (SHA-256) public key.'],
-  ['Tamper detection', 'Sender details are bound to the content as AES-GCM additional data. If anything in the file changes, decryption fails.'],
-  ['Fingerprint check', 'Each file records the receiver’s key fingerprint, which is checked against the private key before decrypting.'],
-  ['Password-protected vault', 'The private key is stored encrypted with AES-256-GCM, using a key derived from your password with PBKDF2-SHA-256 at 600,000 iterations.'],
-  ['Keys stay in memory', 'An unlocked key exists only in memory and is cleared on Lock or refresh. The private key is never displayed. Copying it needs passkey approval, and the clipboard is cleared after 60 seconds.'],
+  [WifiOff01Icon, 'No backend', 'Runs in the browser with the Web Crypto API. Nothing is uploaded, logged or proxied.'],
+  [ShieldKeyIcon, 'Hybrid encryption', 'A one-time AES-256-GCM key, wrapped with the receiver’s RSA-OAEP (SHA-256) public key.'],
+  [SecurityCheckIcon, 'Tamper detection', 'Sender details are bound as AES-GCM additional data. Any change makes decryption fail.'],
+  [FingerPrintIcon, 'Fingerprint check', 'The receiver’s key fingerprint is checked against the private key before decrypting.'],
+  [PasswordValidationIcon, 'Password-protected vault', 'Private key stored with AES-256-GCM, using PBKDF2-SHA-256 at 600,000 iterations.'],
+  [CpuIcon, 'Keys stay in memory', 'Cleared on Lock or refresh, never displayed. Copying needs a passkey; the clipboard clears after 60s.'],
 ]
 
 const SPECS = [
@@ -93,26 +133,59 @@ const SPECS = [
 ]
 
 const AUDIENCE = [
-  ['Engineering teams', 'Hand over .env files, API tokens and signing keystores without leaving plain text behind.'],
-  ['DevOps and SRE', 'Rotate and distribute infrastructure credentials during on-call and incidents.'],
-  ['Security and compliance', 'A documented model with no third-party processor to review.'],
-  ['Agencies and enterprises', 'Deliver credentials to clients and vendors over any channel. Only the intended key can open them.'],
+  [CodeIcon, 'Engineering teams', 'Hand over .env files, API tokens and signing keystores without leaving plain text behind.'],
+  [ComputerTerminal01Icon, 'DevOps and SRE', 'Distribute infrastructure credentials during on-call and incidents.'],
+  [UserShield01Icon, 'Security and compliance', 'A documented model with no third-party processor to review.'],
+  [Building03Icon, 'Agencies and enterprises', 'Deliver credentials to clients over any channel. Only the intended key opens them.'],
 ]
 
+const NEEDS = ['Browser with Web Crypto', 'OpenSSH ssh-rsa public keys', 'HTTPS or localhost for passkeys', 'Windows Hello / Touch ID (optional)']
+
 const LIMITS = [
-  'A fingerprint shows a file was encrypted for your key. It does not prove who sent it, so confirm fingerprints with the sender directly.',
+  'A fingerprint shows a file was made for your key, not who sent it. Confirm fingerprints with the sender.',
   'File name and type are not authenticated. Content and sender details are.',
   'A backup ZIP holds the private key in plain text. Keep it somewhere safe.',
-  'The passkey is a local approval step tied to the site address. The vault password is what encrypts the key.',
+  'The passkey is a local approval step. The vault password is what encrypts the key.',
 ]
 
 /* ---------- building blocks ---------- */
+
+// Content width grows with the screen so large monitors don't show wide empty sides.
+const wrap = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl 2xl:max-w-[1440px] 3xl:max-w-[1600px]'
 
 function SectionHead({ title, body }) {
   return (
     <div className="max-w-2xl">
       <h2 className="text-3xl font-semibold tracking-tight text-balance">{title}</h2>
       {body && <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">{body}</p>}
+    </div>
+  )
+}
+
+// Same mark as the Krypt app header: a shield in a solid square.
+function Logo({ size }) {
+  const sm = size === 'sm'
+  return (
+    <span className={`flex items-center justify-center rounded-[5px] bg-primary text-primary-foreground ${sm ? 'size-6' : 'size-8'}`}>
+      <HugeiconsIcon icon={Shield01Icon} size={sm ? 15 : 19} strokeWidth={1.8} />
+    </span>
+  )
+}
+
+function IconBadge({ icon, tone = 'text-brand bg-brand/10' }) {
+  return (
+    <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg ${tone}`}>
+      <HugeiconsIcon icon={icon} size={20} />
+    </span>
+  )
+}
+
+function Card({ icon, title, body, tone }) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-foreground/20">
+      <IconBadge icon={icon} tone={tone} />
+      <h3 className="mt-4 text-base font-semibold">{title}</h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
     </div>
   )
 }
@@ -131,10 +204,9 @@ export default function Home() {
     <div className="relative overflow-x-clip">
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+        <div className={`${wrap} flex h-16 items-center justify-between gap-4`}>
           <a href="#top" className="flex items-center gap-2.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/favicon.svg" alt="" className="size-6" />
+            <Logo />
             <span className="text-[15px] font-semibold tracking-tight">Krypt</span>
             <span className="hidden text-sm text-muted-foreground sm:inline">by Dotix</span>
           </a>
@@ -162,7 +234,7 @@ export default function Home() {
       <section id="top" className="relative">
         <div className="hero-glow pointer-events-none absolute inset-0" />
         <div className="hero-grid pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-16 pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:pt-28 lg:pb-24">
+        <div className={`${wrap} relative grid items-center gap-14 pt-16 pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:pt-28 lg:pb-24`}>
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
               <span className="size-1.5 rounded-full bg-emerald-500" />
@@ -244,7 +316,7 @@ export default function Home() {
 
         {/* Stats strip */}
         <div className="relative border-y border-border bg-muted/30">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 px-5 md:grid-cols-4">
+          <div className={`${wrap} grid grid-cols-2 md:grid-cols-4`}>
             {[
               ['0', 'servers, uploads or API calls'],
               ['AES-256', 'GCM authenticated encryption'],
@@ -264,65 +336,81 @@ export default function Home() {
       </section>
 
       {/* Overview */}
-      <section id="overview" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="overview" className={`${wrap} py-20`}>
         <SectionHead
           title="Why Krypt"
-          body="Krypt is a secret sharing tool for teams that runs entirely in the browser. It uses the public keys your engineers already have to deliver passwords, tokens, environment files and keystores, encrypted from end to end."
+          body="A secret sharing tool for teams that runs entirely in the browser, using the public keys your engineers already have."
         />
-        <div className="mt-10 grid gap-x-10 gap-y-8 border-t border-border pt-10 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
           {PROBLEMS.map((p) => (
-            <div key={p.title}>
-              <h3 className="text-base font-semibold">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-            </div>
+            <Card key={p.title} {...p} />
           ))}
         </div>
-        <p className="mt-10 max-w-3xl rounded-lg bg-muted/50 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-          <span className="font-medium text-foreground">How keys work:</span> a public key is like an open padlock. Anyone can use it
-          to lock something for you. Only your private key opens it. Share your public key freely and keep the private key to yourself.
-        </p>
+
+        {/* Keys explained */}
+        <div className="mt-4 grid gap-4 rounded-xl border border-border bg-muted/40 p-4 sm:grid-cols-[auto_1fr_1fr] sm:items-center sm:p-5">
+          <div className="text-sm font-semibold sm:pr-4">How keys work</div>
+          <div className="flex items-start gap-3 rounded-lg bg-card p-4">
+            <IconBadge icon={SquareUnlock01Icon} tone="text-emerald-500 bg-emerald-500/10" />
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <span className="font-medium text-foreground">Public key</span> is an open padlock. Share it freely, anyone can lock
+              something for you.
+            </p>
+          </div>
+          <div className="flex items-start gap-3 rounded-lg bg-card p-4">
+            <IconBadge icon={Key01Icon} tone="text-violet-500 bg-violet-500/10" />
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <span className="font-medium text-foreground">Private key</span> is the only key that opens it. Keep it to yourself.
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* How it works */}
       <section id="how" className="border-y border-border bg-muted/20">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <SectionHead
-            title="How it works"
-            body="Key, share, encrypt, decrypt. Each step maps to a tab in the app. No accounts and no sign-up."
-          />
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
+        <div className={`${wrap} py-20`}>
+          <SectionHead title="How it works" body="Key, share, encrypt, decrypt. Each step is a tab in the app. No accounts, no sign-up." />
+          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="bg-card p-6">
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="font-medium text-foreground">Step {i + 1}</span>
-                  <span>·</span>
-                  <HugeiconsIcon icon={s.icon} size={14} className={s.tone} />
-                  <span>{s.tab}</span>
+              <li key={s.title} className="relative flex flex-col rounded-xl border border-border bg-card p-6">
+                <div className="flex items-center justify-between">
+                  <IconBadge icon={s.icon} tone={s.tone} />
+                  <span className="font-mono text-3xl font-semibold text-muted-foreground/30">0{i + 1}</span>
                 </div>
-                <h3 className="mt-3 text-base font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                <div className="mt-4 text-xs text-muted-foreground">{s.tab} tab</div>
+                <h3 className="mt-1 text-base font-semibold">{s.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                  {s.chips.map((c) => (
+                    <span key={c} className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                      {c}
+                    </span>
+                  ))}
+                </div>
               </li>
             ))}
           </ol>
 
-          <div className="mt-8 rounded-xl border border-border bg-card p-6">
-            <h3 className="text-sm font-semibold">Also in the app</h3>
-            <ul className="mt-4 grid gap-x-10 gap-y-3 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
-              {EXTRAS.map(([t, b]) => (
-                <li key={t}>
-                  <span className="font-medium text-foreground">{t}.</span> {b}
-                </li>
-              ))}
-            </ul>
+          <h3 className="mt-12 text-sm font-semibold">Also in the app</h3>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {EXTRAS.map(([icon, t, b]) => (
+              <div key={t} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
+                <IconBadge icon={icon} />
+                <div>
+                  <div className="text-sm font-medium">{t}</div>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{b}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Demo */}
-      <section id="demo" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="demo" className={`${wrap} py-20`}>
         <SectionHead
           title="Try it here"
-          body="This demo uses the same encryption and file format as the app. A temporary key pair is created in this tab and discarded when you leave. Nothing is sent anywhere."
+          body="Same encryption and file format as the app. A temporary key pair is created in this tab and discarded when you leave. Nothing is sent anywhere."
         />
         <div className="mt-10">
           <Demo toolUrl={toolUrl} />
@@ -331,19 +419,14 @@ export default function Home() {
 
       {/* Security */}
       <section id="security" className="border-t border-border bg-muted/20">
-        <div className="mx-auto max-w-6xl px-5 py-20">
+        <div className={`${wrap} py-20`}>
           <SectionHead
             title="How Krypt secures your data"
-            body="Krypt uses hybrid encryption built on the browser’s own Web Crypto API. No third-party cryptography libraries are used. A small ZIP library is used only to create and read local backups."
+            body="Hybrid encryption on the browser’s own Web Crypto API. No third-party cryptography libraries. A small ZIP library is used only for local backups."
           />
 
           <ol className="mt-10 grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-4">
-            {[
-              ['Plain text', 'Text or file, held only in the tab’s memory.'],
-              ['AES-256-GCM', 'A one-time random key encrypts the content and binds the sender details.'],
-              ['RSA-OAEP', 'The one-time key is encrypted with the receiver’s public key.'],
-              ['.encrypted.txt', 'One file, safe to send over any channel.'],
-            ].map(([n, d], i) => (
+            {FLOW.map(([n, d], i) => (
               <li key={n} className="border-b border-border p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0">
                 <span className="text-xs text-muted-foreground">{i + 1}</span>
                 <div className="mt-1 font-mono text-base font-semibold">{n}</div>
@@ -352,19 +435,19 @@ export default function Home() {
             ))}
           </ol>
 
-          <dl className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-            {GUARANTEES.map(([t, b]) => (
-              <div key={t} className="border-l-2 border-brand/40 pl-4">
-                <dt className="text-sm font-semibold">{t}</dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{b}</dd>
-              </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {GUARANTEES.map(([icon, t, b]) => (
+              <Card key={t} icon={icon} title={t} body={b} />
             ))}
-          </dl>
+          </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="overflow-hidden rounded-xl border border-border bg-card">
-              <h3 className="border-b border-border px-5 py-3 text-sm font-semibold">Technical details</h3>
-              <dl className="divide-y divide-border">
+          <div className="mt-6 grid items-start gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+            <details className="group overflow-hidden rounded-xl border border-border bg-card">
+              <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+                Technical details
+                <HugeiconsIcon icon={ArrowDown01Icon} size={18} className="text-muted-foreground transition-transform group-open:rotate-180" />
+              </summary>
+              <dl className="divide-y divide-border border-t border-border">
                 {SPECS.map(([k, v]) => (
                   <div key={k} className="grid gap-1 px-5 py-3 sm:grid-cols-[190px_1fr] sm:gap-4">
                     <dt className="text-sm text-muted-foreground">{k}</dt>
@@ -372,14 +455,16 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
-            </div>
+            </details>
 
-            <div className="rounded-xl border border-border bg-card p-6">
+            <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-5">
               <h3 className="text-sm font-semibold">Limitations</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">What Krypt does not protect against, stated plainly.</p>
-              <ul className="mt-5 list-disc space-y-3 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-amber-500">
+              <ul className="mt-4 space-y-3">
                 {LIMITS.map((l) => (
-                  <li key={l}>{l}</li>
+                  <li key={l} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                    <HugeiconsIcon icon={Alert02Icon} size={16} className="mt-0.5 shrink-0 text-amber-500" />
+                    <span>{l}</span>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -389,33 +474,32 @@ export default function Home() {
 
       {/* Audience */}
       <section id="audience" className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-20">
+        <div className={`${wrap} py-20`}>
           <SectionHead
             title="Who it’s for"
-            body="Anyone with a modern browser and an RSA key pair can use Krypt. It suits organisations that need to hand over credentials safely without adding another hosted service."
+            body="Anyone with a modern browser and an RSA key pair. Built for teams that hand over credentials without adding another hosted service."
           />
-          <div className="mt-10 grid gap-x-10 gap-y-8 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-4">
-            {AUDIENCE.map(([t, b]) => (
-              <div key={t}>
-                <h3 className="text-base font-semibold">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b}</p>
-              </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {AUDIENCE.map(([icon, t, b]) => (
+              <Card key={t} icon={icon} title={t} body={b} />
             ))}
           </div>
-          <p className="mt-12 text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">You will need:</span> a browser with Web Crypto support, OpenSSH{' '}
-            <code className="font-mono text-[0.9em]">ssh-rsa</code> public keys, and HTTPS or localhost for passkeys. Windows Hello or
-            Touch ID is optional.
-          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-sm font-medium">You will need:</span>
+            {NEEDS.map((n) => (
+              <span key={n} className="rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
+                {n}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Footer */}
       <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className={`${wrap} flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between`}>
           <div className="flex items-center gap-2.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/favicon.svg" alt="" className="size-5" />
+            <Logo size="sm" />
             <span className="font-semibold">Krypt</span>
           </div>
           <nav className="flex flex-wrap gap-6 text-sm text-muted-foreground">
@@ -427,7 +511,7 @@ export default function Home() {
           </nav>
         </div>
         <div className="border-t border-border">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-muted-foreground sm:flex-row">
+          <div className={`${wrap} flex flex-col items-center justify-between gap-2 py-6 text-xs text-muted-foreground sm:flex-row`}>
             <span>© {new Date().getFullYear()} Dotix. All rights reserved.</span>
             <span className="text-sm">
               A product by <span className="font-semibold text-foreground">Dotix</span>

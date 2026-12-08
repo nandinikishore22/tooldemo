@@ -33,7 +33,7 @@ export function MobileMenu({ items, cta }) {
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-16 border-b border-border bg-background px-5 pb-5 shadow-lg shadow-black/10"
+          className="absolute inset-x-0 top-16 border-b border-border bg-background px-4 pb-5 sm:px-6 lg:px-8 shadow-lg shadow-black/10"
         >
           <nav className="flex flex-col py-2">
             {items.map((n) => (
