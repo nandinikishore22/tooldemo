@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
+  ArrowRight02Icon,
   BookOpen01Icon,
   Building03Icon,
   Chatting01Icon,
@@ -15,6 +16,7 @@ import {
   LockKeyIcon,
   PasswordValidationIcon,
   SecurityCheckIcon,
+  SourceCodeIcon,
   ServerStack01Icon,
   Settings01Icon,
   Shield01Icon,
@@ -31,6 +33,16 @@ import { toolUrl } from './site'
 
 /* ---------- content ---------- */
 
+// Colour sets used to give each card its own accent. Full class names so Tailwind keeps them.
+const TONES = {
+  violet: { badge: 'text-violet-600 dark:text-violet-400 bg-violet-500/10', wash: 'from-violet-500/[0.07]', bar: 'bg-violet-500' },
+  sky: { badge: 'text-sky-600 dark:text-sky-400 bg-sky-500/10', wash: 'from-sky-500/[0.07]', bar: 'bg-sky-500' },
+  emerald: { badge: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10', wash: 'from-emerald-500/[0.07]', bar: 'bg-emerald-500' },
+  amber: { badge: 'text-amber-600 dark:text-amber-400 bg-amber-500/10', wash: 'from-amber-500/[0.07]', bar: 'bg-amber-500' },
+  rose: { badge: 'text-rose-600 dark:text-rose-400 bg-rose-500/10', wash: 'from-rose-500/[0.07]', bar: 'bg-rose-500' },
+  teal: { badge: 'text-teal-600 dark:text-teal-400 bg-teal-500/10', wash: 'from-teal-500/[0.07]', bar: 'bg-teal-500' },
+}
+
 const NAV = [
   { href: '#overview', label: 'Overview' },
   { href: '#how', label: 'Workflow' },
@@ -42,16 +54,19 @@ const NAV = [
 const PROBLEMS = [
   {
     icon: Chatting01Icon,
+    tone: 'rose',
     title: 'Secrets leak into chat',
     body: 'API keys and .env files get pasted into Slack and email, and stay there in plain text.',
   },
   {
     icon: ServerStack01Icon,
+    tone: 'amber',
     title: 'Share tools need a server',
     body: 'Most “secure share” services route your data through their servers. Krypt sends nothing anywhere.',
   },
   {
     icon: Key01Icon,
+    tone: 'emerald',
     title: 'Your team already has keys',
     body: 'Use the ssh-rsa keys engineers already have, or create a new pair in the browser in seconds.',
   },
@@ -95,46 +110,46 @@ const STEPS = [
 
 // Other features of the Krypt app, taken from its Configs and Team Keys tabs.
 const EXTRAS = [
-  [FileZipIcon, 'Backup and restore', 'ZIP backup after passkey approval. Restore it on another browser.'],
-  [Exchange01Icon, 'Import and export', 'Move saved team keys between browsers as a JSON file.'],
-  [BookOpen01Icon, 'Existing SSH keys', 'Built-in guide for macOS, Linux and Windows.'],
-  [LockedIcon, 'Lock and delete', 'Clear the key from memory, or remove it from this browser.'],
+  [FileZipIcon, 'Backup and restore', 'ZIP backup after passkey approval. Restore it on another browser.', 'sky'],
+  [Exchange01Icon, 'Import and export', 'Move saved team keys between browsers as a JSON file.', 'violet'],
+  [BookOpen01Icon, 'Existing SSH keys', 'Built-in guide for macOS, Linux and Windows.', 'teal'],
+  [LockedIcon, 'Lock and delete', 'Clear the key from memory, or remove it from this browser.', 'rose'],
 ]
 
 const FLOW = [
-  ['Plain text', 'Text or file, held only in the tab’s memory.'],
-  ['AES-256-GCM', 'A one-time key encrypts the content and binds the sender details.'],
-  ['RSA-OAEP', 'The one-time key is encrypted with the receiver’s public key.'],
-  ['.encrypted.txt', 'One file, safe to send over any channel.'],
+  ['Plain text', 'Text or file, held only in the tab’s memory.', 'amber'],
+  ['AES-256-GCM', 'A one-time key encrypts the content and binds the sender details.', 'violet'],
+  ['RSA-OAEP', 'The one-time key is encrypted with the receiver’s public key.', 'sky'],
+  ['.encrypted.txt', 'One file, safe to send over any channel.', 'emerald'],
 ]
 
 const GUARANTEES = [
-  [WifiOff01Icon, 'No backend', 'Runs in the browser with the Web Crypto API. Nothing is uploaded, logged or proxied.'],
-  [ShieldKeyIcon, 'Hybrid encryption', 'A one-time AES-256-GCM key, wrapped with the receiver’s RSA-OAEP (SHA-256) public key.'],
-  [SecurityCheckIcon, 'Tamper detection', 'Sender details are bound as AES-GCM additional data. Any change makes decryption fail.'],
-  [FingerPrintIcon, 'Fingerprint check', 'The receiver’s key fingerprint is checked against the private key before decrypting.'],
-  [PasswordValidationIcon, 'Password-protected vault', 'Private key stored with AES-256-GCM, using PBKDF2-SHA-256 at 600,000 iterations.'],
-  [CpuIcon, 'Keys stay in memory', 'Cleared on Lock or refresh, never displayed. Copying needs a passkey; the clipboard clears after 60s.'],
+  [WifiOff01Icon, 'No backend', 'Runs in the browser with the Web Crypto API. Nothing is uploaded, logged or proxied.', 'emerald'],
+  [ShieldKeyIcon, 'Hybrid encryption', 'A one-time AES-256-GCM key, wrapped with the receiver’s RSA-OAEP (SHA-256) public key.', 'violet'],
+  [SecurityCheckIcon, 'Tamper detection', 'Sender details are bound as AES-GCM additional data. Any change makes decryption fail.', 'rose'],
+  [FingerPrintIcon, 'Fingerprint check', 'The receiver’s key fingerprint is checked against the private key before decrypting.', 'sky'],
+  [PasswordValidationIcon, 'Password-protected vault', 'Private key stored with AES-256-GCM, using PBKDF2-SHA-256 at 600,000 iterations.', 'amber'],
+  [CpuIcon, 'Keys stay in memory', 'Cleared on Lock or refresh, never displayed. Copying needs a passkey; the clipboard clears after 60s.', 'teal'],
 ]
 
 const SPECS = [
-  ['Content encryption', 'AES-256-GCM, new random key per file'],
-  ['Key wrapping', 'RSA-OAEP with SHA-256'],
-  ['Vault key pair', 'RSA 2048-bit, generated in the browser'],
-  ['Vault key derivation', 'PBKDF2-SHA-256, 600,000 iterations'],
-  ['Authenticated data', 'Sender time, OS, browser, timezone, screen, language'],
-  ['Public key format', 'OpenSSH ssh-rsa'],
-  ['Private key formats', 'Unencrypted OpenSSH or PKCS#8, or the local vault'],
-  ['Vault password', 'At least 10 characters'],
-  ['Approval', 'WebAuthn platform passkey (local); password-only fallback'],
-  ['Network calls', 'None'],
+  ['Content encryption', 'AES-256-GCM', 'New random key per file'],
+  ['Key wrapping', 'RSA-OAEP', 'With SHA-256'],
+  ['Vault key pair', 'RSA 2048-bit', 'Generated in the browser'],
+  ['Key derivation', 'PBKDF2-SHA-256', '600,000 iterations'],
+  ['Vault password', '10+ characters', 'Encrypts the private key'],
+  ['Public key format', 'OpenSSH ssh-rsa', 'Saved with SHA-256 fingerprint'],
+  ['Private key formats', 'OpenSSH / PKCS#8', 'Unencrypted, or the local vault'],
+  ['Approval', 'WebAuthn passkey', 'Local; password-only fallback'],
+  ['Authenticated data', 'Sender metadata', 'Time, OS, browser, timezone, screen, language'],
+  ['Network calls', 'None', 'Nothing leaves the browser'],
 ]
 
 const AUDIENCE = [
-  [CodeIcon, 'Engineering teams', 'Hand over .env files, API tokens and signing keystores without leaving plain text behind.'],
-  [ComputerTerminal01Icon, 'DevOps and SRE', 'Distribute infrastructure credentials during on-call and incidents.'],
-  [UserShield01Icon, 'Security and compliance', 'A documented model with no third-party processor to review.'],
-  [Building03Icon, 'Agencies and enterprises', 'Deliver credentials to clients over any channel. Only the intended key opens them.'],
+  [CodeIcon, 'Engineering teams', 'Hand over .env files, API tokens and signing keystores without leaving plain text behind.', 'violet'],
+  [ComputerTerminal01Icon, 'DevOps and SRE', 'Distribute infrastructure credentials during on-call and incidents.', 'sky'],
+  [UserShield01Icon, 'Security and compliance', 'A documented model with no third-party processor to review.', 'emerald'],
+  [Building03Icon, 'Agencies and enterprises', 'Deliver credentials to clients over any channel. Only the intended key opens them.', 'amber'],
 ]
 
 const NEEDS = ['Browser with Web Crypto', 'OpenSSH ssh-rsa public keys', 'HTTPS or localhost for passkeys', 'Windows Hello / Touch ID (optional)']
@@ -164,7 +179,7 @@ function Logo({ size }) {
   )
 }
 
-function IconBadge({ icon, tone = 'text-brand bg-brand/10' }) {
+function IconBadge({ icon, tone = TONES.violet.badge }) {
   return (
     <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg ${tone}`}>
       <HugeiconsIcon icon={icon} size={20} />
@@ -172,10 +187,11 @@ function IconBadge({ icon, tone = 'text-brand bg-brand/10' }) {
   )
 }
 
-function Card({ icon, title, body, tone }) {
+function Card({ icon, title, body, tone = 'violet' }) {
+  const t = TONES[tone]
   return (
-    <div className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-foreground/20">
-      <IconBadge icon={icon} tone={tone} />
+    <div className={`rounded-xl border border-border bg-card bg-gradient-to-b ${t.wash} to-transparent to-60% p-6 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg hover:shadow-black/5`}>
+      <IconBadge icon={icon} tone={t.badge} />
       <h3 className="mt-4 text-base font-semibold">{title}</h3>
       <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
     </div>
@@ -385,9 +401,9 @@ export default function Home() {
 
           <h3 className="mt-12 text-sm font-semibold">Also in the app</h3>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {EXTRAS.map(([icon, t, b]) => (
+            {EXTRAS.map(([icon, t, b, tone]) => (
               <div key={t} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
-                <IconBadge icon={icon} />
+                <IconBadge icon={icon} tone={TONES[tone].badge} />
                 <div>
                   <div className="text-sm font-medium">{t}</div>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{b}</p>
@@ -411,41 +427,53 @@ export default function Home() {
       </section>
 
       {/* Security */}
-      <section id="security" className="border-t border-border bg-muted/20">
-        <div className={`${wrap} py-20`}>
+      <section id="security" className="relative border-t border-border bg-brand/[0.035]">
+        <div className="hero-glow pointer-events-none absolute inset-0 opacity-60" />
+        <div className={`${wrap} relative py-20`}>
           <SectionHead
             eyebrow="Security"
             title="Encrypted before it leaves the tab."
             body="Hybrid encryption on the browser’s own Web Crypto API. No third-party cryptography libraries. A small ZIP library is used only for local backups."
           />
 
-          <ol className="mt-10 grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-4">
-            {FLOW.map(([n, d], i) => (
-              <li key={n} className="border-b border-border p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0">
-                <span className="text-xs text-muted-foreground">{i + 1}</span>
-                <div className="mt-1 font-mono text-base font-semibold">{n}</div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+          {/* How a secret becomes a file */}
+          <ol className="mt-10 grid gap-3 md:grid-cols-4">
+            {FLOW.map(([n, d, tone], i) => (
+              <li key={n} className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+                <span className={`absolute inset-x-0 top-0 h-1 ${TONES[tone].bar}`} />
+                <div className="flex items-center gap-2">
+                  <span className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold ${TONES[tone].badge}`}>{i + 1}</span>
+                  <span className="font-mono text-sm font-semibold">{n}</span>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
+                {i < FLOW.length - 1 && (
+                  <HugeiconsIcon icon={ArrowRight02Icon} size={16} className="absolute top-5 right-4 hidden text-muted-foreground/50 md:block" />
+                )}
               </li>
             ))}
           </ol>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {GUARANTEES.map(([icon, t, b]) => (
-              <Card key={t} icon={icon} title={t} body={b} />
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {GUARANTEES.map(([icon, t, b, tone]) => (
+              <Card key={t} icon={icon} title={t} body={b} tone={tone} />
             ))}
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card">
-            <h3 className="border-b border-border px-5 py-4 text-sm font-semibold">Technical details</h3>
-            <dl className="-mb-px grid md:grid-cols-2">
-              {SPECS.map(([k, v]) => (
-                <div key={k} className="grid gap-1 border-b border-border px-5 py-3 sm:grid-cols-[180px_1fr] sm:gap-4 md:odd:border-r">
-                  <dt className="text-sm text-muted-foreground">{k}</dt>
-                  <dd className="font-mono text-[13px]">{v}</dd>
-                </div>
-              ))}
-            </dl>
+          {/* Technical details, always visible */}
+          <div className="mt-12 flex items-center gap-3">
+            <IconBadge icon={SourceCodeIcon} tone={TONES.sky.badge} />
+            <h3 className="text-lg font-semibold">Technical details</h3>
           </div>
+          <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {SPECS.map(([k, v, note]) => (
+              <div key={k} className="rounded-xl border border-border bg-card p-4">
+                <dt className="text-xs text-muted-foreground">{k}</dt>
+                <dd className="mt-1.5 font-mono text-sm font-semibold">{v}</dd>
+                <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{note}</dd>
+              </div>
+            ))}
+          </dl>
+
         </div>
       </section>
 
@@ -458,8 +486,8 @@ export default function Home() {
             body="Anyone with a modern browser and an RSA key pair. Built for teams that hand over credentials without adding another hosted service."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {AUDIENCE.map(([icon, t, b]) => (
-              <Card key={t} icon={icon} title={t} body={b} />
+            {AUDIENCE.map(([icon, t, b, tone]) => (
+              <Card key={t} icon={icon} title={t} body={b} tone={tone} />
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-2">
