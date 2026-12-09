@@ -36,7 +36,9 @@ export function ToolFrame() {
     try {
       localStorage.setItem('krypt-theme', siteTheme())
     } catch {}
-    setSrc('/app/index.html')
+    // Static hosts such as Vercel serve public/app/index.html at /app (the .html path itself can 404),
+    // while the Next dev server only serves the file by its full name.
+    setSrc(process.env.NODE_ENV === 'production' ? '/app' : '/app/index.html')
   }, [])
 
   useEffect(() => {
