@@ -194,15 +194,15 @@ export default function Home() {
           <div className="hero-grid pointer-events-none absolute inset-0" />
           <div className={`${wrap} relative pt-10 pb-14 lg:pt-12`}>
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl lg:text-4xl">
+              <h1 className="text-center text-2xl font-semibold tracking-tight text-balance sm:text-3xl lg:text-4xl">
                 Encrypt text and files with an SSH public key
               </h1>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground text-pretty">
+              <p className="mx-auto mt-3 max-w-3xl text-center text-base leading-relaxed text-muted-foreground text-balance">
                 Share passwords, API keys and .env files with a teammate using their{' '}
-                <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">ssh-rsa</code> key. AES-256-GCM
+                <code className="whitespace-nowrap rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">ssh-rsa</code> key. AES-256-GCM
                 and RSA-OAEP encryption that runs in your browser.
               </p>
-              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+              <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 {['No sign-up', 'Nothing uploaded', 'Runs in your browser', 'Works with existing SSH keys'].map((t) => (
                   <li key={t} className="flex items-center gap-1.5">
                     <HugeiconsIcon icon={Tick02Icon} size={16} className="text-emerald-500" />
