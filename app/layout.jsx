@@ -1,5 +1,6 @@
 import './globals.css'
 import { site, siteUrl } from './site'
+import { FAQS } from './faq'
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -117,6 +118,15 @@ const jsonLd = {
       ],
       publisher: { '@id': `${siteUrl}/#organization` },
       creator: { '@id': `${siteUrl}/#organization` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${siteUrl}/#faq`,
+      mainEntity: FAQS.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
     },
   ],
 }

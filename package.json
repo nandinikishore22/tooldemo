@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "npx serve out -p 3000"
+    "start": "npx serve out -p 3000",
+    "sync-tool": "node scripts/sync-tool.mjs"
   },
   "overrides": {
     "magic-string": "0.30.21"
