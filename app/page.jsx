@@ -434,7 +434,15 @@ export default function Home() {
           <div className={`${wrap} flex flex-col items-center justify-between gap-2 py-6 text-xs text-muted-foreground sm:flex-row`}>
             <span>© {new Date().getFullYear()} Dotix. All rights reserved.</span>
             <span className="text-sm">
-              A product by <span className="font-semibold text-foreground">Dotix</span>
+              A product by{' '}
+              <a
+                href="https://dotix.io"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-foreground underline-offset-4 hover:underline"
+              >
+                Dotix
+              </a>
             </span>
           </div>
         </div>

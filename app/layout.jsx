@@ -73,7 +73,7 @@ const jsonLd = {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
       name: site.company,
-      url: siteUrl,
+      url: 'https://dotix.io',
       logo: { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png`, width: 512, height: 512 },
     },
     {
