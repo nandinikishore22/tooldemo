@@ -13,3 +13,6 @@ AGENTS.md
 
 # environment
 .env*
+
+# shareable export
+*.zip
