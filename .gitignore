@@ -16,3 +16,4 @@ AGENTS.md
 
 # shareable export
 *.zip
+*.tsbuildinfo

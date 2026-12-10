@@ -15,6 +15,13 @@
   --border: #e4e4e7;
   --ring: #a1a1aa;
   --brand: #7c3aed;
+  /* Extra tokens used by the Krypt app */
+  --card-foreground: #09090b;
+  --input: #e4e4e7;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --success: #15803d;
+  --warning: #b45309;
 }
 
 .dark {
@@ -30,6 +37,18 @@
   --border: #27272a;
   --ring: #52525b;
   --brand: #a78bfa;
+  --card-foreground: #fafafa;
+  --input: #27272a;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --success: #22c55e;
+  --warning: #f59e0b;
+}
+
+/* The Krypt app keeps its own dark surface colours, which differ slightly from the site's. */
+.dark .krypt-app {
+  --card: #09090b;
+  --muted: #27272a;
 }
 
 @theme inline {
@@ -46,6 +65,12 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
+  --color-card-foreground: var(--card-foreground);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
 }
 
 @layer base {
@@ -78,3 +103,15 @@
       radial-gradient(30rem 20rem at 90% 10%, color-mix(in oklab, #14b8a6 10%, transparent), transparent 70%);
   }
 }
+
+/* Krypt app helpers */
+@layer utilities {
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+/* Fade the new tab in when switching. "backwards" leaves no transform behind,
+   so the app's fixed dialogs still cover the whole screen. */
+.krypt-tab-panel > * { animation: krypt-tab-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes krypt-tab-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .krypt-tab-panel > * { animation: none; } }

@@ -21,7 +21,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { ThemeToggle } from './ThemeToggle'
 import { MobileMenu } from './MobileMenu'
-import { ToolFrame } from './ToolFrame'
+import { KryptTool } from './KryptTool'
 import { FAQS } from './faq'
 
 /* ---------- content ---------- */
@@ -212,7 +212,7 @@ export default function Home() {
               </ul>
 
               <div id="tool" className="mt-8 scroll-mt-20 rounded-2xl border border-border bg-card pt-6 shadow-xl shadow-black/5">
-                <ToolFrame />
+                <KryptTool />
               </div>
             </div>
           </div>
